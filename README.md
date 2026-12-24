@@ -495,7 +495,7 @@ Still, it should be noted that this correctness is not about the rules of chemis
 
 As it was written, some combinations of the state parameters are forbidden and could be eliminated prior to the main state check according to the more detailed parsing logic (see ps_supp.rs for the current state of realization), such variants will be listed here:
 
-   **Basics**
+**Basics**
 
 1.  All the states, where **status** is FALSE.
 
@@ -521,11 +521,11 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     11. \*
 
-    Because of the problem, which was detected earlier
+    Because of the problem, which was detected on the previous step
 
     **Start**
 
-2.  All the states, where **is_first** is TRUE and **class** is one of the following: atom_bar (3), atom_bal (4), atom_bar_2 (6), atom_bal_2 (7), ambient (9), e_square (11), single_bond (12), double_bond (13), triple_bond (14), quadruple_bond (15), aromatic_bond (16), no_bond (17), bm_ibi (18), bm_iri (19), bm_tbi (20), bm_tri (21), bm_ibe_2 (22), bm_ire_2 (23), bm_iri_3 (24), bm_ire_4 (25), bm_tbe_2 (26), bm_tre_2 (27), bm_tre_4 (28), bm_tri_3 (29), l_ct (30), r_ct (31), isotope (32), isotope_m (33), chiral (34), chiral_2 (35), chiral_m (36), hydro (37), hydro_2 (38), charge (39), charge_2 (40), charge_m (41), class (42)
+2.  All the states, where **is_first** is TRUE and **class** is one of the following: 3, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42
 
     1.  \*
 
@@ -545,7 +545,7 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     9.  \*
 
-    10. [3,4,6,7,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42]
+    10. [3, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
 
     11. \*
 
@@ -553,7 +553,7 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     **End**
 
-3.  All the states, where **is_last** is TRUE and **class** is one of the following: atom_bar (3), atom_bal (4), atom_bar_2 (6), atom_bal_2 (7), ambient (9), s_square (10), single_bond (12), double_bond (13), triple_bond (14), quadruple_bond (15), aromatic_bond (16), no_bond (17), bm_ibi (18), bm_iri (19), bm_ibe_2 (22), bm_ire_2 (23), bm_iri_3 (24), bm_ire_4 (25), bm_tbe_2 (26), l_ct (30), r_ct (31), isotope (32), isotope_m (33), chiral (34), chiral_2 (35), chiral_m (36), hydro (37), hydro_2 (38), charge (39), charge_2 (40), charge_m (41), class (42)
+3.  All the states, where **is_last** is TRUE and **class** is one of the following: 3, 4, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42
 
     1.  \*
 
@@ -573,7 +573,7 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     9.  \*
 
-    10. [3,4,6,7,9,10,12,13,14,15,16,17,18,19,22,23,24,25,26,30,31,32,33,34,35,36,37,38,39,40,41,42]
+    10. [3, 4, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
 
     11. \*
 
@@ -607,33 +607,7 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     Since these classes could not be without the trailing closing square bracket
 
-5.  All the states, where **pos_in_bracket\_\_prev** = 8 and (**pos_in_bracket** $\neq$ 0 \| **pos_in_bracket** $\neq$ 1)
-
-    1.  \*
-
-    2.  \*
-
-    3.  \*
-
-    4.  \*
-
-    5.  \*
-
-    6.  \*
-
-    7.  [2,3,4,5,6,7,8]
-
-    8.  8
-
-    9.  \*
-
-    10. \*
-
-    11. \*
-
-    Since opening bracket is needed
-
-6.  All the states, where the order **in** brackets is wrong, in addition to the cases related to brackets, which were discussed earlier
+5.  All the states, where the order **in** brackets is wrong, in addition to the cases related to brackets, which were discussed earlier
 
     1.  \*
 
@@ -657,7 +631,9 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     11. \*
 
-7.  All the states where in-bracket symbol besides opening bracket is preceded by the out-of-bracket symbol
+    Since this in-bracket order is fixed
+
+6.  All the states where in-bracket symbol besides opening bracket or closing bracket is preceded by the out-of-bracket symbol
 
     1.  \*
 
@@ -681,7 +657,9 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     11. \*
 
-8.  All the states where out-of-bracket symbols besides the closing bracket is preceded by the in-bracket symbol
+    Since brackets should be open to put smth inside
+
+7.  All the states where out-of-bracket symbols besides the closing bracket is preceded by the in-bracket symbol
 
     1.  \*
 
@@ -705,9 +683,11 @@ As it was written, some combinations of the state parameters are forbidden and c
 
     11. \*
 
+    Since brackets should be closed to put smth outside
+
     **Forbidden pairs of symbol classes**
 
-9.  All the states, where two bonds (also as a part of modifiers with explicit bonds) are going one after another
+8.  All the states, where two bonds (also as a part of modifiers with explicit bonds) are going one after another
 
     1.  \*
     2.  \*
@@ -721,98 +701,41 @@ As it was written, some combinations of the state parameters are forbidden and c
     10. [12,13,14,15,16,17,23,25,27,28]
     11. [12,13,14,15,16,17,22,26]
 
-10. All the states where in-bracket symbol besides opening bracket is preceded by the out-of-bracket symbol or closing bracket
-
-    1.  \*
-
-    2.  \*
-
-    3.  \*
-
-    4.  \*
-
-    5.  \*
-
-    6.  \*
-
-    7.  \*
-
-    8.  \*
-
-    9.  \*
-
-    10. [3,4,6,7,11,32,33,34,35,36,37,38,39,40,41,42]
-
-    11. [1,2,5,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
-
-11. All the states where out-of-bracket class is preceded by the in-bracket class besides the closing bracket
-
-    1.  \*
-
-    2.  \*
-
-    3.  \*
-
-    4.  \*
-
-    5.  \*
-
-    6.  \*
-
-    7.  \*
-
-    8.  \*
-
-    9.  \*
-
-    10. [1,2,5,8,9,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
-
-    11. [3,4,6,7,10,32,33,34,35,36,37,38,39,40,41,42]
-
-Subtraction of the forbidden states (**1-11** at the moment) from all the theoretically possible states leaves only **700928** variants to consider further.
+    Since bonds should lead to an atom, not to the another bond
 
 The code is provided below:
 
 ```         
 ### not for efficiency
-## Enumerate state
+symbs <- read.csv("C:/.../symbols.tsv", sep = "\t")
+state_variants       <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1, 0:8, 0:8, 0:1, 1:42, 1:42)
+## Enumerate forbidden states, see the readme.md for the current list
 state_forbid_one     <- expand.grid(0, 0:1, 0:1, 0:1, 0:1, 0:1, 0:8, 0:8, 0:1, 1:42, 1:42)
 state_forbid_two     <- expand.grid(0:1, 1, 0:1, 0:1, 0:1, 0:1, 0:8, 0:8, 0:1,
-                                    c(3,4,6,7,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42),
-                                    1:42)
+                                                c(3, 4, 6, 7, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42),
+                                                    1:42)
 state_forbid_three   <- expand.grid(0:1, 0:1, 1, 0:1, 0:1, 0:1, 0:8, 0:8, 0:1,
-                                    c(3,4,6,7,9,10,12,13,14,15,16,17,18,19,22,23,24,25,26,30,31,32,33,34,35,36,37,38,39,40,41,42),
-                                    1:42)
+                                                    c(3, 4, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 22, 23, 24, 25, 26, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42),
+                                                        1:42)
 state_forbid_four    <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1,
-                                    1,
-                                    c(1,2,3,4,5,6,7),
-                                    0:1, 1:42, 1:42)
+                                                                    1,
+                                                                    c(1,2,3,4,5,6,7),
+                                                                    0:1, 1:42, 1:42)
 state_forbid_five    <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1,
-                                    c(2,3,4,5,6,7,8),
-                                    8,
-                                    0:1, 1:42, 1:42)
-state_forbid_six     <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1,
-                                    c(1,2,3,4,5,6,7),
-                                    c(1,2,3,4,5,6,7),
-                                    0:1, 1:42, 1:42) |>
-                            subset(Var7 <= Var8)
+                                                                        c(1,2,3,4,5,6,7),
+                                                                        c(1,2,3,4,5,6,7),
+                                                                        0:1, 1:42, 1:42) |>
+                                                 subset(Var7 <= Var8)
+state_forbid_six       <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1,
+                                                                    c(2,3,4,5,6,7,8),
+                                                                    0,
+                                                                    0:1, 1:42, 1:42)
 state_forbid_seven   <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1,
-                                    c(2,3,4,5,6,7,8),
-                                    0,
-                                    0:1, 1:42, 1:42)
-state_forbid_eight   <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1,
-                                    0,
-                                    c(1,2,3,4,5,6,7),
-                                    0:1, 1:42, 1:42)
-state_forbid_nine    <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1, c(0:8), c(0:8), 0:1,
-                                    c(12,13,14,15,16,17,23,25,27,28),
-                                    c(12,13,14,15,16,17,22,26))
-state_forbid_ten     <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1, c(0:8), c(0:8), 0:1,
-                                    c(3,4,6,7,11,32,33,34,35,36,37,38,39,40,41,42),
-                                    c(1,2,5,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31))
-state_forbid_eleven  <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1, c(0:8), c(0:8), 0:1,
-                                    c(1,2,5,8,9,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31),
-                                    c(3,4,6,7,10,32,33,34,35,36,37,38,39,40,41,42))
+                                                                    0,
+                                                                    c(1,2,3,4,5,6,7), 0:1, 1:42, 1:42)
+state_forbid_eight   <- expand.grid(0:1, 0:1, 0:1, 0:1, 0:1, 0:1, c(0:8), c(0:8), 0:1,
+                                                                    c(12,13,14,15,16,17,23,25,27,28),
+                                                                    c(12,13,14,15,16,17,22,26))
                                  
 # ...
 
@@ -834,10 +757,6 @@ forbid_seven__vec  <-  state_forbid_seven |> apply(1, paste0, collapse = "-")
 variants__vec      <-  setdiff(variants__vec, forbid_seven__vec)
 forbid_eight__vec  <-  state_forbid_eight |> apply(1, paste0, collapse = "-")
 variants__vec      <-  setdiff(variants__vec, forbid_eight__vec)
-forbid_nine__vec   <-  state_forbid_nine |> apply(1, paste0, collapse = "-")
-variants__vec      <-  setdiff(variants__vec, forbid_nine__vec)
-forbid_ten__vec    <-  state_forbid_ten |> apply(1, paste0, collapse = "-")
-variants__vec      <-  setdiff(variants__vec, forbid_ten__vec)
-forbid_eleven__vec <-  state_forbid_eleven |> apply(1, paste0, collapse = "-")
-variants__vec      <-  setdiff(variants__vec, forbid_eleven__vec)
 ```
+
+Subtraction of the forbidden states (**1-8** variants of state) is not exhaustive, but exhaustiveness is needed to select all the variants of state for further algorithm's verification. Thus, it will be reasonable to group remaining records according to the symbols' types and classes and express them in more human readable form to select the rest of forbidden variants, even if the proposed scheme will prevent their appearance during real parsing procedure.
