@@ -759,4 +759,177 @@ forbid_eight__vec  <-  state_forbid_eight |> apply(1, paste0, collapse = "-")
 variants__vec      <-  setdiff(variants__vec, forbid_eight__vec)
 ```
 
-Subtraction of the forbidden states (**1-8** variants of state) is not exhaustive, but exhaustiveness is needed to select all the variants of state for further algorithm's verification. Thus, it will be reasonable to group remaining records according to the symbols' types and classes and express them in more human readable form to select the rest of forbidden variants, even if the proposed scheme will prevent their appearance during real parsing procedure.
+Subtraction of the forbidden states (**1-8** variants of state) is not exhaustive, but exhaustiveness is needed to select all the variants of state for further algorithm's verification. Thus, it will be reasonable to group remaining records according to the symbols' types and classes and express them in the human readable form to select the rest of forbidden variants, even if the proposed scheme will prevent their appearance during the actual parsing procedure.
+
+## State of the SMILES parser, minimized
+
+Also, it may be useful to try out even simpler, binary description of states for the sake of visualization:
+
+1.  **status**, TRUE (1) / FALSE (0), where TRUE is the absence of errors on the previous step and FALSE - error on the previous step.
+
+    | 1,0
+
+2.  **is_first**, TRUE - if current symbol is the first symbol, FALSE - otherwise.
+
+    | 1,0
+
+3.  **is_last**, TRUE - if current symbol is the last symbol, FALSE - otherwise.
+
+    | 1,0
+
+4.  **is_branch_open**, TRUE - if branch(es) is/are open (unpaired **bm_ib\*** symbol), FALSE - otherwise.
+
+    | 1,0
+
+5.  **is_ring_open**, TRUE - if ring(s) is/are open (unpaired **bm_ir\*** symbol), FALSE - otherwise.
+
+    | 1,0
+
+6.  **is_ct_open**, TRUE - if **l_ct** symbol still has not matching **r_ct** symbol at this point, FALSE - otherwise.
+
+    | 1,0
+
+7.  **is_aromatic**, self-explanatory.
+
+    | 0,1
+
+8.  **status_next**, TRUE - current symbol is appropriate, FALSE - current symbol is inappropriate.
+
+    | 0,1
+
+## Forbidden variants of minimized state
+
+1.  All the states, where **status** is FALSE.
+
+    1.  0
+
+    2.  \*
+
+    3.  \*
+
+    4.  \*
+
+    5.  \*
+
+    6.  \*
+
+    7.  \*
+
+    8.  \*
+
+2.  All the states, where **status_next** is FALSE.
+
+    1.  \*
+
+    2.  \*
+
+    3.  \*
+
+    4.  \*
+
+    5.  \*
+
+    6.  \*
+
+    7.  \*
+
+    8.  0
+
+3.  Special cases, where **is_last** is TRUE and **is_ring_open** is TRUE and **status_next** is TRUE (impossible).
+
+    1.  \*
+
+    2.  \*
+
+    3.  1
+
+    4.  \*
+
+    5.  1
+
+    6.  \*
+
+    7.  \*
+
+    8.  1
+
+4.  Special case, where **is_last** is TRUE and **is_ct_open** is TRUE and **status_next** is TRUE (impossible).
+
+    1.  \*
+
+    2.  \*
+
+    3.  1
+
+    4.  \*
+
+    5.  \*
+
+    6.  1
+
+    7.  \*
+
+    8.  1
+
+5.  Special case, where **is_first** is TRUE and **is_branch_open** is TRUE and **status_next** is TRUE (impossible).
+
+    1.  \*
+
+    2.  \*
+
+    3.  1
+
+    4.  1
+
+    5.  \*
+
+    6.  \*
+
+    7.  \*
+
+    8.  1
+
+6.  Special case, where **is_first** is TRUE and **is_ct_open** is TRUE and **status_next** is TRUE (impossible).
+
+    1.  \*
+
+    2.  1
+
+    3.  \*
+
+    4.  \*
+
+    5.  \*
+
+    6.  1
+
+    7.  \*
+
+    8.  1
+
+7.  Special case, where **is_first** is TRUE and **is_last** is TRUE and **is_aromatic** is TRUE and **status_next** is TRUE (impossible).
+
+    1.  \*
+
+    2.  1
+
+    3.  1
+
+    4.  \*
+
+    5.  \*
+
+    6.  \*
+
+    7.  1
+
+    8.  1
+
+Visualization of states is provided via **Figure 2**.
+
+![**Figure 2.** UMAP plot depicting all possible states (minimized) of parser. Right panel includes variants for acceptable and erroneous structures; left panel includes errors of parsing. Blue points correspond to the acceptable variants, red points corepsond to erroneous SMILES strings, faded grey dots correspond to the probable errors of parser.](umap_status_plot.png)
+
+**Figure 2.** UMAP plot depicting all possible states (minimized) of parser. Right panel includes variants for acceptable and erroneous structures; left panel includes errors of parsing. Blue points correspond to the acceptable variants, red points corepsond to erroneous SMILES strings, faded grey dots correspond to the probable errors of parser.
+
+As it can be seen from **Figure 2** parser should be able to discriminate between multiple erroneous states and several acceptable, description of the errors should be quite handy for the users supplying chemical structures written as SMILES strings and for developer given the fact that some states correspond to the errors of parser.
+
